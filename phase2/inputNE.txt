@@ -1,0 +1,73 @@
+// Job 1: Simple GD and PD
+// Reads data at virtual address 10, prints it, halts
+// Expected: prints "Hello World!" and exits normally
+$AMJ000100040001
+GD10PD10H
+$DTA
+Hello World!
+$END0001
+// Job 2: Comparison with branching
+// Reads 4 data items, compares, branches based on result
+// Expected: prints "NOT SAME" and exits normally
+$AMJ000200150001
+GD20GD30GD40GD50LR20CR30BT09PD50HPD40
+H
+$DTA
+VIT
+VIIT
+SAME
+NOT SAME
+$END0002
+// Job 3: Rectangle pattern using SR
+// TTL=32, TLL=4 (enough for 4 print lines)
+// Reads '*', stores at multiple locations to form rectangle
+// Expected: prints 4-line rectangle pattern
+$AMJ000300320004
+GD20LR20SR30SR31SR32SR33SR40SR43SR50SR53
+SR60SR61SR62SR63PD30PD40PD50PD60H
+$DTA
+*
+$END0003
+// Job 4: Word replacement
+// Reads car/cat/sentence, compares and replaces matched word
+// Expected: prints "The cat purrs"
+$AMJ000400350001
+GD30GD40GD50LR30CR50BT12CR51BT16CR52BT20
+CR53BT24LR40SR51PD50HLR40SR52PD50H
+LR40SR53PD50HLR40SR54PD50H
+$DTA
+car
+cat
+The car purrs
+$END0004
+// Job 5: Another word replacement
+// Reads "The" and sentence, performs character comparison
+// Expected: prints modified sentence
+$AMJ000500330001
+GD50GD60LR50CR60BT11CR61BT19CR62BT27CR63
+BT35LR61SR70LR62SR71LR63SR72PD70HLR60
+SR70LR62SR71LR63SR72PD70HLR60SR70LR61
+SR71LR63SR72PD70HLR60SR70LR61SR71LR62
+SR72PD70H
+$DTA
+The
+The apple is red
+$END0005
+// Job 6: Pattern with multiple prints
+// TTL=22, TLL=8 (enough)
+// Expected: prints pyramid-like pattern
+$AMJ000600220008
+GD20LR20SR30SR31SR40SR41SR42PD20PD30PD40
+PD30PD20PD20PD20PD20H
+$DTA
+*
+$END0006
+// Job 7: Reverse word arrangement
+// Reads "HOW ARE YOU NOW", rearranges words in reverse
+// Expected: prints "NOW YOU ARE HOW"
+$AMJ000700160001
+GD20LR20SR33LR21SR32LR22SR31LR23SR30PD30
+H
+$DTA
+HOW ARE YOU NOW
+$END0007
